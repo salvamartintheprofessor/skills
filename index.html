@@ -5,10 +5,397 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Skills Vault</title>
-<meta http-equiv="refresh" content="0; url=https://claude.ai/artifact/EEeG1XKvyZCKu3W6dCRtc4">
-<script>location.replace("https://claude.ai/artifact/EEeG1XKvyZCKu3W6dCRtc4")</script>
+<meta name="claude:search" content="A personal Claude skills portal: a curated catalog of 20 top Claude agent skills with descriptions and GitHub links, searchable and filterable by official or community source. A small upload button opens a private panel for storing skill zip files to download later. Bold vermilion, black and white layout like an annual report cover with numbered skill cards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, practical; a personal toolbox, not a marketing site.
+   IDEA: an annual-report cover for a skill library: one huge vermilion mass, numbered entries like a register.
+   PICTURE: the vermilion band with the live upload dropzone and storage meter is the hero; cards are numbered entries.
+   COLOUR and TYPE: white, black, vermilion #ff4a1c; night = vermilion on #120d0b. Sofia Sans Condensed 800 + Instrument Sans.
+   LAYOUT: full-bleed vermilion top band, then uploads list, then a 3-up grid of numbered skill entries, footer with sources. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111111,#f3ece8);--mut:light-dark(#5b5b5b,#a99f99);--line:light-dark(#e3e0dd,#2c2420);--card:light-dark(#ffffff,#1a1310);--v:#ff4a1c;--vi:#1a0b06;--soft:light-dark(#fff1ec,#26140e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+h1,h2,.num{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(48px,9vw,112px);letter-spacing:-.01em}
+h2{font-size:clamp(32px,4vw,48px)}
+.hero{background:var(--v);color:var(--vi);position:relative;overflow:hidden}
+.hero .mass{position:absolute;right:-8vw;top:-30%;width:min(60vw,720px);aspect-ratio:1;border-radius:50%;background:#e63a10;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.upt{position:absolute;top:14px;right:max(2vw,12px);z-index:2;min-height:36px;padding:0 14px;background:#111;color:#fff;border-color:#111;border-radius:18px;font-size:14px}
+.panel{width:min(760px,94vw);max-width:none;max-height:90vh;overflow:auto}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.phead.sub{margin:28px 0 10px}.phead h3{margin:0;font-size:20px}
+.phead button{min-height:40px;padding:0 12px}
+.panel .item{grid-template-columns:minmax(0,1fr)}
+.gate{display:grid;gap:12px;max-width:460px}
+.gate label{display:grid;gap:4px;font-weight:600;font-size:14px}
+.gate input{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:4px;padding:10px 12px;min-height:44px}
+.gate ol{margin:0;padding-left:20px;font-size:14px;color:var(--mut)}
+.gate .chk{display:flex;gap:8px;align-items:center;font-weight:400}
+.linkbtn{border:0;padding:0;min-height:0;background:none;color:var(--ink);text-decoration:underline;font-weight:500;font-size:14px}
+.phead .acts{display:flex;gap:8px}
+@media(max-width:600px){.hero{padding-top:64px}}
+.lede{font-size:17px;max-width:34em;margin:14px 0 0}
+.meter{margin-top:22px;display:flex;gap:28px;flex-wrap:wrap}
+.meter b{display:block;font:800 40px/1 "Sofia Sans Condensed",sans-serif}
+.meter span{font-size:14px}
+.drop{background:#fff;color:#111;border-radius:6px;padding:22px;box-shadow:0 18px 0 -6px #c9300b}
+.drop label.zone{display:grid;place-items:center;text-align:center;gap:6px;border:2px dashed #111;border-radius:4px;padding:28px 14px;cursor:pointer;min-height:150px}
+.drop label.zone.over{background:#fff1ec;border-color:var(--v)}
+.drop .big{font:800 28px/1.05 "Sofia Sans Condensed",sans-serif}
+.drop small{color:#555;font-size:13px}
+.drop input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.drop .row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.drop .row input{flex:1 1 180px}
+.msg{font-size:14px;margin-top:10px;min-height:1.4em}
+.msg.err{color:#b3200a}
+input,select,button{font:inherit;font-size:16px}
+input[type=text],input[type=search],select{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:4px;padding:10px 12px;min-height:44px}
+.drop input[type=text]{background:#fff;color:#111;border-color:#ccc}
+button,.btn{min-height:44px;padding:0 16px;border-radius:4px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+button.p{background:#111;color:#fff;border-color:#111}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--v);outline-offset:2px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.head p{margin:6px 0 0;color:var(--mut);max-width:44em}
+.list{border-top:2px solid var(--ink)}
+.item{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto;gap:14px 20px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
+.item h3{margin:0;font-size:18px}
+.item .meta{color:var(--mut);font-size:14px}
+.item .desc{font-size:14px;margin-top:4px}
+.item .ctl{display:flex;gap:8px;flex-wrap:wrap}
+.item .st{display:flex;gap:8px;flex-wrap:wrap}
+.item .st select{min-width:130px}
+.item .st input{flex:1 1 140px}
+.peek{grid-column:1/-1;background:var(--soft);border-radius:4px;padding:14px}
+.peek pre{margin:8px 0 0;font-size:13px;line-height:1.5;max-height:360px;white-space:pre-wrap}
+.peek ul{columns:2 220px;margin:6px 0 0;padding-left:18px;font-size:13px}
+.empty{padding:36px 0;color:var(--mut)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.bar input{flex:1 1 240px}
+.chip{min-height:44px;border-radius:22px;padding:0 16px;border:1.5px solid var(--line);font-weight:600}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0;border-top:2px solid var(--ink)}
+.card{padding:22px 20px 22px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.card .top{display:flex;gap:14px;align-items:baseline}
+.card .num{font-size:44px;color:var(--v);min-width:1.4em}
+.card h3{margin:0;font-size:20px;line-height:1.2}
+.card .by{color:var(--mut);font-size:14px}
+.card p{margin:0;font-size:15px}
+.card .for{font-size:14px;color:var(--mut)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:13px;padding:2px 9px;border-radius:12px;background:var(--soft)}
+.tag.o{background:var(--v);color:var(--vi)}
+.card a.gh{margin-top:auto;color:var(--ink);font-weight:600;text-underline-offset:3px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:34px}
+.how div{background:var(--soft);padding:18px;border-radius:4px;font-size:15px}
+.how h3{margin:0 0 6px;font-size:17px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer a{color:var(--ink)}
+dialog{border:0;border-radius:6px;padding:24px;max-width:420px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+@media(max-width:800px){.item{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.card{transition:background .15s}.card:hover{background:var(--soft)}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
 </head>
-<body style="font:16px system-ui,sans-serif;padding:40px">
-<p>Opening Skills Vault… If nothing happens, <a href="https://claude.ai/artifact/EEeG1XKvyZCKu3W6dCRtc4">open it here</a>.</p>
+<body>
+<header class="hero band">
+  <div class="mass"></div>
+  <button type="button" class="upt" id="upToggle" aria-haspopup="dialog">+ Upload</button>
+  <div class="wrap">
+    <div>
+      <h1>Skills Vault</h1>
+      <p class="lede">The twenty most recommended Claude skills in one place: what each one does, when to use it and where to get it.</p>
+      <div class="meter">
+        <div><b>20</b><span>curated skills</span></div>
+        <div><b>12</b><span>official</span></div>
+        <div><b>8</b><span>community</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<dialog id="upPanel" class="panel" aria-labelledby="upTitle">
+  <div class="phead"><h2 id="upTitle">Upload a skill zip</h2><div class="acts"><button type="button" id="lockBtn" hidden>Lock</button><button type="button" id="upClose" aria-label="Close">✕</button></div></div>
+
+  <form class="gate" id="unlockView" hidden>
+    <p>Enter your vault passcode to upload and download zips on this device.</p>
+    <label>Passcode<input type="password" id="pass" autocomplete="current-password" required></label>
+    <label class="chk"><input type="checkbox" id="remember"> Keep unlocked on this device</label>
+    <div><button class="p" type="submit">Unlock</button></div>
+    <div class="msg" id="unlockMsg" role="status"></div>
+    <button type="button" class="linkbtn" id="toSetup">Set up the vault again (new key or passcode)</button>
+  </form>
+
+  <form class="gate" id="setupView" hidden>
+    <p>One-time setup. After this, any browser only needs your passcode.</p>
+    <ol>
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → new fine-grained token</a>.</li>
+      <li>Repository access: <b>Only select repositories</b> → <code>skills</code> and <code>skills-storage</code>.</li>
+      <li>Permissions → Repository → <b>Contents: Read and write</b>. Pick the longest expiry.</li>
+      <li>Generate, copy the token and paste it below.</li>
+    </ol>
+    <label>GitHub token<input type="password" id="tok" autocomplete="off" spellcheck="false" required></label>
+    <label>New passcode (10+ characters)<input type="password" id="np1" autocomplete="new-password" minlength="10" required></label>
+    <label>Repeat passcode<input type="password" id="np2" autocomplete="new-password" minlength="10" required></label>
+    <div><button class="p" type="submit">Save vault</button></div>
+    <div class="msg" id="setupMsg" role="status"></div>
+    <button type="button" class="linkbtn" id="toUnlock" hidden>Back to unlock</button>
+  </form>
+
+  <div id="vaultView" hidden>
+    <form class="drop" id="upForm">
+      <label class="zone" id="zone" for="file">
+        <span class="big" id="zoneTitle">Drop a skill .zip here</span>
+        <small id="zoneSub">or click to choose · up to 25 MB · stored in your private GitHub repo</small>
+      </label>
+      <input type="file" id="file" accept=".zip,application/zip">
+      <div class="row">
+        <input type="text" id="note" placeholder="Note (where it came from, what to check)">
+        <button class="p" id="upBtn" type="submit" disabled>Upload</button>
+      </div>
+      <div class="msg" id="upMsg" role="status"></div>
+    </form>
+    <div class="phead sub"><h3>Stored zips</h3><select id="fStatus" aria-label="Filter by status"><option value="">All statuses</option></select></div>
+    <div class="list" id="upList"><div class="empty">Loading…</div></div>
+  </div>
+</dialog>
+
+
+<section class="band" id="catalog">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Top 20 Claude skills</h2><p>Picked from Anthropic's official skills repo and the community skills most often recommended in late-2026 roundups. Read a skill's SKILL.md and scripts before installing it.</p></div>
+    </div>
+    <div class="bar">
+      <input type="search" id="q" placeholder="Search skills, e.g. pdf, design, testing" aria-label="Search skills">
+      <button class="chip on" data-f="">All</button>
+      <button class="chip" data-f="Official">Official</button>
+      <button class="chip" data-f="Community">Community</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="how">
+      <div><h3>Use in Claude.ai</h3>Settings → Capabilities → Skills → Upload skill, and choose the zip (it must have SKILL.md at its root folder).</div>
+      <div><h3>Use in Claude Code</h3>Unzip into <code>~/.claude/skills/&lt;skill-name&gt;/</code> (all projects) or <code>.claude/skills/</code> in one project, then start a new session.</div>
+      <div><h3>Find more</h3><a href="https://github.com/anthropics/skills">anthropics/skills</a> · <a href="https://github.com/ComposioHQ/awesome-claude-skills">ComposioHQ list</a> · <a href="https://github.com/travisvn/awesome-claude-skills">travisvn list</a> · <a href="https://github.com/VoltAgent/awesome-agent-skills">VoltAgent list</a></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">Sources: <a href="https://github.com/anthropics/skills">github.com/anthropics/skills</a>, <a href="https://composio.dev/content/top-claude-skills">composio.dev top skills</a>, <a href="https://firecrawl.dev/blog/best-claude-code-skills">firecrawl.dev best skills</a>. List compiled December 2026.</div></footer>
+
+<dialog id="dlg"><p id="dlgText"></p><div class="row"><button id="dlgNo" type="button">Cancel</button><button class="p" id="dlgYes" type="button">Delete</button></div></dialog>
+
+<script>
+{
+const SK=[
+["frontend-design","Anthropic","Official","Design","Builds distinctive, production-grade frontend interfaces and steers away from generic AI-looking layouts, with deliberate typography, colour and composition.","Landing pages, React components, dashboards","https://github.com/anthropics/skills/tree/main/skills/frontend-design"],
+["skill-creator","Anthropic","Official","Meta","Walks you through creating a new skill or improving an existing one: structure, SKILL.md writing, test prompts, evals and description tuning.","Turning your own workflow into a reusable skill","https://github.com/anthropics/skills/tree/main/skills/skill-creator"],
+["docx","Anthropic","Official","Documents","Creates, edits and analyses Word documents, including tracked changes, comments and formatting.","Reports, contracts, letters","https://github.com/anthropics/skills/tree/main/skills/docx"],
+["pdf","Anthropic","Official","Documents","Extracts text and tables, fills forms, merges, splits and creates PDF files.","Form filling, data extraction, combining PDFs","https://github.com/anthropics/skills/tree/main/skills/pdf"],
+["pptx","Anthropic","Official","Documents","Creates and edits PowerPoint decks: layouts, templates, charts and speaker notes.","Pitch decks, status presentations","https://github.com/anthropics/skills/tree/main/skills/pptx"],
+["xlsx","Anthropic","Official","Documents","Builds and edits Excel workbooks with formulas, formatting, charts and data analysis.","Models, trackers, cleaning messy data","https://github.com/anthropics/skills/tree/main/skills/xlsx"],
+["mcp-builder","Anthropic","Official","Development","Guide for building good MCP servers (Python or TypeScript) so Claude can call external APIs and services as tools.","Connecting Claude to your own APIs","https://github.com/anthropics/skills/tree/main/skills/mcp-builder"],
+["webapp-testing","Anthropic","Official","Testing","Tests local web apps with Playwright: drives the UI, takes screenshots and reads browser logs to verify behaviour.","Checking a web app's flows end to end","https://github.com/anthropics/skills/tree/main/skills/webapp-testing"],
+["web-artifacts-builder","Anthropic","Official","Development","Builds richer multi-component HTML artifacts with React, Tailwind and shadcn/ui, bundled into a single file.","Interactive tools and prototypes","https://github.com/anthropics/skills/tree/main/skills/web-artifacts-builder"],
+["doc-coauthoring","Anthropic","Official","Writing","A structured workflow for writing documents together: gather context, draft and refine, then test the text against a fresh reader.","Specs, proposals, design docs","https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring"],
+["canvas-design","Anthropic","Official","Design","Creates original visual pieces such as posters and artwork as PNG or PDF, guided by a written design philosophy.","Posters, cover art, visual one-pagers","https://github.com/anthropics/skills/tree/main/skills/canvas-design"],
+["theme-factory","Anthropic","Official","Design","Applies one of several ready-made professional themes (colours and fonts) to slides, documents and pages, or generates a new theme.","Making output look consistent and branded","https://github.com/anthropics/skills/tree/main/skills/theme-factory"],
+["Superpowers","obra (Jesse Vincent)","Community","Workflow","A complete development method as skills: brainstorming, writing and executing plans, test-driven development, systematic debugging, subagent-driven development, code review and verification before completion.","Serious coding work in Claude Code","https://github.com/obra/superpowers"],
+["Karpathy guidelines","multica-ai","Community","Coding behaviour","Behaviour rules based on Andrej Karpathy's notes on LLM coding mistakes: think before coding, keep it simple, make surgical changes and define how success is checked.","Fewer over-engineered or sprawling diffs","https://github.com/multica-ai/andrej-karpathy-skills"],
+["Matt Pocock skills","Matt Pocock","Community","Workflow","Engineering skills including grill-me, where Claude questions you about a plan until every open point is settled, and handoff, which packs a session's context for a fresh one.","Planning and long multi-session work","https://github.com/mattpocock/skills"],
+["Vercel agent skills","Vercel","Community","Frontend","React and Next.js performance best practices, web design guideline audits and component composition patterns from Vercel's engineers.","React / Next.js projects","https://github.com/vercel-labs/agent-skills"],
+["Trail of Bits security","Trail of Bits","Community","Security","Security-focused skills from the auditing firm Trail of Bits for code auditing, vulnerability hunting and static-analysis workflows.","Security reviews before release","https://github.com/trailofbits/skills"],
+["UI/UX Pro Max","nextlevelbuilder","Community","Design","A searchable design knowledge base: UI styles, colour palettes, font pairings and UX guidelines across many frameworks.","Choosing a visual direction fast","https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"],
+["Remotion best practices","Remotion","Community","Video","Best practices for making videos in code with Remotion and React: compositions, timing, assets and rendering.","Programmatic videos and animations","https://github.com/remotion-dev/skills"],
+["agent-browser","Vercel Labs","Community","Automation","A fast browser-automation CLI made for agents: open pages, click, fill forms and take page snapshots.","Scraping and automating web tasks","https://github.com/vercel-labs/agent-browser"]
+];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=b=>b<1024?b+" B":b<1048576?(b/1024).toFixed(0)+" KB":(b/1048576).toFixed(1)+" MB";
+const STATUSES=["To review","Reviewing","Approved","Rejected"];
+$("#fStatus").insertAdjacentHTML("beforeend",STATUSES.map(s=>`<option>${s}</option>`).join(""));
+
+/* catalog */
+let filt="",query="";
+function drawCatalog(){
+  const q=query.toLowerCase();
+  const rows=SK.map((s,i)=>({s,i})).filter(({s})=>(!filt||s[2]===filt)&&(!q||s.join(" ").toLowerCase().includes(q)));
+  $("#grid").innerHTML=rows.length?rows.map(({s,i})=>`<article class="card"><div class="top"><span class="num">${String(i+1).padStart(2,"0")}</span><div><h3>${esc(s[0])}</h3><div class="by">by ${esc(s[1])}</div></div></div><div class="tags"><span class="tag ${s[2]==="Official"?"o":""}">${s[2]}</span><span class="tag">${esc(s[3])}</span></div><p>${esc(s[4])}</p><div class="for">Best for: ${esc(s[5])}</div><a class="gh" href="${s[6]}">Open on GitHub ↗</a></article>`).join(""):`<div class="empty">No skill matches “${esc(query)}”.</div>`;
+}
+$("#q").addEventListener("input",e=>{query=e.target.value;drawCatalog()});
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{filt=b.dataset.f;document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===b));drawCatalog()}));
+drawCatalog();
+
+/* tabs highlight */
+if(location.hash)setTimeout(()=>document.querySelector(location.hash)?.scrollIntoView(),50);
+
+
+/* storage: zips live in a private GitHub repo; the GitHub token is kept encrypted with your passcode in vault.json */
+const OWNER="salvamartintheprofessor",PUB="skills",STORE="skills-storage",API="https://api.github.com",ITER=600000,MAX=25*1024*1024;
+let token=null,items=[],indexSha=null,picked=null,open={},vaultFile=null;
+const panel=$("#upPanel");
+const say=(id,t,err)=>{const m=$(id);m.textContent=t;m.classList.toggle("err",!!err)};
+const upMsg=(t,err)=>say("#upMsg",t,err);
+const enc=new TextEncoder(),dec=new TextDecoder();
+function toB64(buf){const u=buf instanceof Uint8Array?buf:new Uint8Array(buf);let s="";for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)}
+function fromB64(t){const b=atob(t.replace(/\s/g,""));const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+const store={get(k){try{return sessionStorage.getItem(k)||localStorage.getItem(k)}catch(e){return null}},set(k,v,keep){try{(keep?localStorage:sessionStorage).setItem(k,v)}catch(e){}},del(k){try{sessionStorage.removeItem(k);localStorage.removeItem(k)}catch(e){}}};
+
+async function gh(path,opt={}){
+  const h={"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",...(opt.headers||{})};
+  if(token&&!opt.anon)h.Authorization="Bearer "+token;
+  const r=await fetch(API+path,{method:opt.method||"GET",headers:h,body:opt.body,cache:"no-store"});
+  if(!r.ok){let m="";try{m=(await r.json()).message}catch(e){}const e=new Error(m||("GitHub error "+r.status));e.status=r.status;throw e}
+  return r;
+}
+async function putFile(repo,path,bytes,message,sha){
+  const body={message,content:toB64(bytes)};if(sha)body.sha=sha;
+  const r=await gh(`/repos/${OWNER}/${repo}/contents/${path}`,{method:"PUT",body:JSON.stringify(body)});return (await r.json()).content;
+}
+
+/* passcode crypto */
+async function keyFrom(pass,salt){const base=await crypto.subtle.importKey("raw",enc.encode(pass),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:ITER,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+async function seal(secret,pass){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},await keyFrom(pass,salt),enc.encode(secret));return{v:1,kdf:"PBKDF2-SHA256",iter:ITER,salt:toB64(salt),iv:toB64(iv),ct:toB64(new Uint8Array(ct))}}
+async function unseal(v,pass){const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:fromB64(v.iv)},await keyFrom(pass,fromB64(v.salt)),fromB64(v.ct));return dec.decode(pt)}
+
+async function loadVault(){
+  try{const r=await gh(`/repos/${OWNER}/${PUB}/contents/vault.json`,{anon:true});const j=await r.json();vaultFile={sha:j.sha,data:JSON.parse(dec.decode(fromB64(j.content)))}}
+  catch(e){if(e.status===404)vaultFile=null;else throw e}
+}
+function view(name){["unlockView","setupView","vaultView"].forEach(v=>$("#"+v).hidden=v!==name);$("#lockBtn").hidden=name!=="vaultView";$("#upTitle").textContent=name==="setupView"?"Set up your vault":name==="unlockView"?"Unlock your vault":"Upload a skill zip"}
+async function openPanel(){
+  panel.showModal();
+  token=token||store.get("sv_token");
+  if(token){view("vaultView");return refresh()}
+  view("unlockView");say("#unlockMsg","Checking vault…");
+  try{await loadVault();say("#unlockMsg","");if(!vaultFile){view("setupView");$("#toUnlock").hidden=true}else $("#pass").focus()}
+  catch(e){say("#unlockMsg","Could not reach GitHub: "+e.message,true)}
+}
+$("#upToggle").addEventListener("click",openPanel);
+$("#upClose").addEventListener("click",()=>panel.close());
+$("#lockBtn").addEventListener("click",()=>{token=null;store.del("sv_token");items=[];$("#upList").innerHTML="";view("unlockView");$("#pass").value=""});
+$("#toSetup").addEventListener("click",()=>{view("setupView");$("#toUnlock").hidden=false});
+$("#toUnlock").addEventListener("click",()=>view("unlockView"));
+
+$("#unlockView").addEventListener("submit",async e=>{
+  e.preventDefault();say("#unlockMsg","Unlocking…");
+  try{if(!vaultFile)await loadVault();if(!vaultFile){view("setupView");return}
+    token=await unseal(vaultFile.data,$("#pass").value);store.set("sv_token",token,$("#remember").checked);
+    $("#pass").value="";say("#unlockMsg","");view("vaultView");refresh();
+  }catch(err){token=null;say("#unlockMsg",err&&err.name==="OperationError"?"Wrong passcode.":"Could not unlock: "+(err.message||err),true)}
+});
+$("#setupView").addEventListener("submit",async e=>{
+  e.preventDefault();const t=$("#tok").value.trim(),p1=$("#np1").value,p2=$("#np2").value;
+  if(p1.length<10){say("#setupMsg","Use at least 10 characters for the passcode.",true);return}
+  if(p1!==p2){say("#setupMsg","The two passcodes do not match.",true);return}
+  say("#setupMsg","Checking the token…");token=t;
+  try{
+    await gh(`/repos/${OWNER}/${STORE}/contents/`);
+    say("#setupMsg","Encrypting and saving…");
+    await loadVault().catch(()=>{});
+    const sealed=await seal(t,p1);
+    await putFile(PUB,"vault.json",enc.encode(JSON.stringify(sealed,null,1)),"Update encrypted vault key",vaultFile&&vaultFile.sha);
+    vaultFile={data:sealed};$("#tok").value=$("#np1").value=$("#np2").value="";
+    store.set("sv_token",t,false);say("#setupMsg","");view("vaultView");refresh();
+  }catch(err){token=null;say("#setupMsg",err.status===401?"GitHub did not accept this token.":err.status===404||err.status===403?"This token cannot reach skills-storage / skills. Check repository access and Contents: Read and write.":"Setup failed: "+(err.message||err),true)}
+});
+
+/* index of uploads (index.json in the private repo) */
+async function refresh(){
+  $("#upList").innerHTML=`<div class="empty">Loading…</div>`;$("#upBtn").disabled=!picked;
+  try{const r=await gh(`/repos/${OWNER}/${STORE}/contents/index.json`);const j=await r.json();indexSha=j.sha;items=JSON.parse(dec.decode(fromB64(j.content)))}
+  catch(e){if(e.status===404){items=[];indexSha=null}else if(e.status===401){token=null;store.del("sv_token");view("unlockView");say("#unlockMsg","Your GitHub token expired or was revoked. Set up the vault again.",true);return}else{$("#upList").innerHTML=`<div class="empty">Could not load: ${esc(e.message)}</div>`;return}}
+  drawUploads();
+}
+async function saveIndex(){const c=await putFile(STORE,"index.json",enc.encode(JSON.stringify(items,null,1)),"Update index",indexSha);indexSha=c.sha}
+
+function setPicked(f){
+  if(!f)return;
+  if(!/\.zip$/i.test(f.name)){picked=null;upMsg("Please choose a .zip file.",true);$("#upBtn").disabled=true;return}
+  if(f.size>MAX){picked=null;upMsg(`That zip is ${fmt(f.size)}. The limit is 25 MB.`,true);$("#upBtn").disabled=true;return}
+  picked=f;$("#zoneTitle").textContent=f.name;$("#zoneSub").textContent=fmt(f.size)+" · ready to upload";upMsg("");$("#upBtn").disabled=!token;
+}
+$("#file").addEventListener("change",e=>setPicked(e.target.files[0]));
+const zone=$("#zone");
+["dragenter","dragover"].forEach(ev=>zone.addEventListener(ev,e=>{e.preventDefault();zone.classList.add("over")}));
+["dragleave","drop"].forEach(ev=>zone.addEventListener(ev,e=>{e.preventDefault();zone.classList.remove("over")}));
+zone.addEventListener("drop",e=>setPicked(e.dataTransfer.files[0]));
+
+function frontmatter(md){const m=/^---\s*\n([\s\S]*?)\n---/.exec(md||"");const o={};if(m)m[1].split("\n").forEach(l=>{const k=/^(name|description):\s*(.*)$/.exec(l);if(k)o[k[1]]=k[2].replace(/^["']|["']$/g,"")});return o}
+async function inspect(buf){
+  if(!window.JSZip)return{};
+  try{const z=await JSZip.loadAsync(buf);const names=Object.keys(z.files).filter(n=>!z.files[n].dir&&!n.startsWith("__MACOSX"));
+    const sk=names.filter(n=>/(^|\/)SKILL\.md$/i.test(n)).sort((a,b)=>a.length-b.length)[0];
+    const md=sk?await z.file(sk).async("string"):"";return{names,sk,md,fm:frontmatter(md)}}catch(e){return{bad:true}}
+}
+$("#upForm").addEventListener("submit",async e=>{
+  e.preventDefault();if(!picked||!token)return;
+  const f=picked;$("#upBtn").disabled=true;upMsg("Reading zip…");
+  try{
+    const buf=new Uint8Array(await f.arrayBuffer());const info=await inspect(buf);
+    if(info.bad){upMsg("This file is not a readable zip.",true);$("#upBtn").disabled=false;return}
+    upMsg("Uploading "+fmt(f.size)+"…");
+    const safe=f.name.replace(/[^A-Za-z0-9._-]+/g,"-");const path=`zips/${Date.now()}-${safe}`;
+    const c=await putFile(STORE,path,buf,"Upload "+f.name);
+    const fm=info.fm||{};
+    items.unshift({path,sha:c.sha,file:f.name,size:f.size,uploadedAt:Date.now(),status:"To review",note:$("#note").value.trim(),skillName:fm.name||"",skillDesc:(fm.description||"").slice(0,600),hasSkillMd:!!info.sk,fileCount:(info.names||[]).length,files:(info.names||[]).slice(0,80)});
+    await saveIndex();drawUploads();
+    upMsg(info.sk?`Saved “${fm.name||f.name}”.`:"Saved. Note: no SKILL.md found inside this zip.",!info.sk);
+    picked=null;$("#file").value="";$("#note").value="";$("#zoneTitle").textContent="Drop a skill .zip here";$("#zoneSub").textContent="or click to choose · up to 25 MB · stored in your private GitHub repo";
+  }catch(err){upMsg("Upload failed: "+(err.message||err),true);$("#upBtn").disabled=false}
+});
+
+async function getZip(it){const r=await gh(`/repos/${OWNER}/${STORE}/contents/${it.path}`,{headers:{Accept:"application/vnd.github.raw+json"}});return new Uint8Array(await r.arrayBuffer())}
+function drawUploads(){
+  const fs=$("#fStatus").value;const list=items.filter(i=>!fs||i.status===fs);const box=$("#upList");
+  if(!list.length){box.innerHTML=`<div class="empty">${items.length?"No uploads with this status.":"No skill zips yet. Drop one in the box above."}</div>`;return}
+  box.innerHTML=list.map(it=>`<div class="item" data-id="${esc(it.path)}">
+    <div><h3>${esc(it.skillName||it.file)}</h3><div class="meta">${esc(it.file)} · ${fmt(it.size||0)} · ${Number(it.fileCount)||0} files · ${new Date(it.uploadedAt).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}${it.hasSkillMd?"":" · no SKILL.md"}</div>${it.skillDesc?`<div class="desc">${esc(it.skillDesc)}</div>`:""}</div>
+    <div class="st"><select data-a="status" aria-label="Review status">${STATUSES.map(s=>`<option${s===it.status?" selected":""}>${s}</option>`).join("")}</select><input type="text" data-a="note" value="${esc(it.note)}" placeholder="Review note" aria-label="Review note"></div>
+    <div class="ctl"><button data-a="dl" class="p">Download</button><button data-a="peek">${open[it.path]?"Hide":"Peek"}</button><button data-a="del">Delete</button></div>
+    ${open[it.path]?`<div class="peek">Loading…</div>`:""}
+  </div>`).join("");
+  box.querySelectorAll(".item").forEach(row=>{const it=items.find(i=>i.path===row.dataset.id);if(it&&open[it.path])fillPeek(it,row.querySelector(".peek"))});
+}
+async function fillPeek(it,el){
+  try{const info=await inspect(await getZip(it));el.innerHTML=`<strong>${info.names?info.names.length:0} files</strong><ul></ul>${info.sk?`<strong style="display:block;margin-top:10px"></strong><pre></pre>`:"<p>No SKILL.md in this zip.</p>"}`;
+    const ul=el.querySelector("ul");(info.names||[]).slice(0,200).forEach(n=>{const li=document.createElement("li");li.textContent=n;ul.appendChild(li)});
+    if(info.sk){el.querySelector("strong:nth-of-type(2)").textContent=info.sk;el.querySelector("pre").textContent=info.md}
+  }catch(e){el.textContent="Could not open this zip: "+(e.message||e)}
+}
+$("#fStatus").addEventListener("change",drawUploads);
+$("#upList").addEventListener("change",async e=>{
+  const row=e.target.closest(".item");const a=e.target.dataset.a;if(!row||(a!=="status"&&a!=="note"))return;
+  const it=items.find(i=>i.path===row.dataset.id);if(!it)return;it[a]=e.target.value.trim();
+  try{await saveIndex()}catch(err){upMsg("Could not save: "+(err.message||err),true)}
+});
+const dlg=$("#dlg");let pendingDel=null;
+$("#dlgNo").addEventListener("click",()=>{pendingDel=null;dlg.close()});
+$("#dlgYes").addEventListener("click",async()=>{const it=pendingDel;dlg.close();pendingDel=null;if(!it)return;
+  try{let sha=it.sha;try{sha=(await (await gh(`/repos/${OWNER}/${STORE}/contents/${it.path}`)).json()).sha}catch(e){}
+    await gh(`/repos/${OWNER}/${STORE}/contents/${it.path}`,{method:"DELETE",body:JSON.stringify({message:"Delete "+it.file,sha})}).catch(e=>{if(e.status!==404)throw e});
+    items=items.filter(i=>i!==it);await saveIndex();drawUploads()}catch(err){upMsg("Delete failed: "+(err.message||err),true)}});
+$("#upList").addEventListener("click",async e=>{
+  const b=e.target.closest("button");if(!b)return;const row=b.closest(".item");const it=items.find(i=>i.path===row.dataset.id);if(!it)return;
+  if(b.dataset.a==="peek"){open[it.path]=!open[it.path];drawUploads()}
+  if(b.dataset.a==="del"){pendingDel=it;$("#dlgText").textContent=`Delete “${it.skillName||it.file}” from the vault for good? This cannot be undone.`;dlg.showModal()}
+  if(b.dataset.a==="dl"){
+    const old=b.textContent;b.textContent="Preparing…";b.disabled=true;
+    try{const bytes=await getZip(it);const url=URL.createObjectURL(new Blob([bytes],{type:"application/zip"}));const a=document.createElement("a");a.href=url;a.download=/\.zip$/i.test(it.file)?it.file:it.file+".zip";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000)}
+    catch(err){upMsg("Download failed: "+(err.message||err),true)}
+    finally{b.textContent=old;b.disabled=false}
+  }
+});
+}
+</script>
 </body>
 </html>
